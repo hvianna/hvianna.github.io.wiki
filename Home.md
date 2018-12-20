@@ -1,11 +1,18 @@
-## Video tools
-+ [FFmpeg](FFmpeg)
-+ [MKVMerge](MKVMerge)
-
-## HTML & CSS
+## CSS
++ [CSS Standard & Drafts](https://www.w3.org/Style/CSS/)
 + [CSS native font stacks](CSS-native-font-stacks)
 
 ## Git
 + [A successful Git branching model ("git flow")](gitflow)
 + [Cheat sheet do git flow (Português)](https://danielkummer.github.io/git-flow-cheatsheet/index.pt_BR.html)
 + [gitflow-avh Git extensions](https://github.com/petervanderdoes/gitflow-avh)
+
+## HTML
++ [HTML Standard](https://html.spec.whatwg.org/multipage/)
+
+## JavaScript
++ [Draft ECMA-262 ECMAScript 2019 Language Specification](https://tc39.github.io/ecma262/)
+
+## Video tools
++ [FFmpeg](FFmpeg)
++ [MKVMerge](MKVMerge)
