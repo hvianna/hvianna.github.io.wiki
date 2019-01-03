@@ -5,19 +5,19 @@ Por [Vincent Driessen](https://nvie.com/about/)
 em 5 de janeiro de 2010 [(Post original em inglês)](https://nvie.com/posts/a-successful-git-branching-model/)<br>
 Traduzido por [Henrique Vianna](https://github.com/hvianna/) em 3 de janeiro de 2019.
 
-Neste post apresento o modelo de desenvolvimento que introduzi para alguns de meus projetos (tanto no trabalho como particulares) há cerca de um ano, e que se mostrou muito bem sucedido. Já faz algum tempo que eu pretendia escrever sobre isto, mas ainda não tinha encontrado tempo de fazê-lo detalhadamente, até agora. Não vou falar sobre os detalhes de nenhum projeto, apenas sobre a estratégia de criação das *branches* e a gestão dos *releases*.
+Neste post apresento o modelo de desenvolvimento que introduzi para alguns de meus projetos (tanto no trabalho como particulares) há cerca de um ano, e que se mostrou muito bem sucedido. Já faz algum tempo que eu pretendia escrever sobre isto, mas ainda não tinha encontrado tempo de fazê-lo detalhadamente, até agora. Não vou falar sobre os detalhes de nenhum projeto, apenas sobre a estratégia de criação das branches e a gestão dos releases.
 
 <p align="center"><img height="762" src="https://nvie.com/img/git-model@2x.png"></p>
 
 ## Por que git?
 
-Para uma discussão detalhada sobre os prós e contras do Git comparado a sistemas centralizados de controle de código-fonte, consulte a [web](http://git.or.cz/gitwiki/GitSvnComparsion). Há muitas discussões acaloradas por aí. Como desenvolvedor, eu prefiro o Git a todas as outras ferramentas disponíveis atualmente. O Git realmente mudou a forma de pensar dos desenvolvedores com relação a *merges* e *branches*. Do mundo do CVS/Subversion clássico de onde eu vim, merge e branch sempre foram considerados um pouco assustadores ("cuidado com conflitos de merge, eles mordem!") e algo que você faz apenas de vez em quando.
+Para uma discussão detalhada sobre os prós e contras do Git comparado a sistemas centralizados de controle de código-fonte, consulte a [web](http://git.or.cz/gitwiki/GitSvnComparsion). Há muitas discussões acaloradas por aí. Como desenvolvedor, eu prefiro o Git a todas as outras ferramentas disponíveis atualmente. O Git mudou a forma de pensar dos desenvolvedores quanto a merges e branches. Do mundo do CVS/Subversion clássico de onde eu vim, merge e branch sempre foram considerados um pouco assustadores ("cuidado com conflitos de merge, eles mordem!") e algo que você faz apenas de vez em quando.
 
 Mas com o Git estas ações são extremamente baratas e simples, e são consideradas partes centrais de seu fluxo de trabalho *diário*, na verdade. Por exemplo, em [livros](http://svnbook.red-bean.com/) de CVS/Subversion, branch e merge são discutidos pela primeira vez nos capítulos finais (para usuários avançados), enquanto [qualquer](http://book.git-scm.com/) [livro](http://pragprog.com/titles/tsgit/pragmatic-version-control-using-git) de [Git](http://github.com/progit/progit) já aborda o assunto no capítulo 3 (conceitos básicos).
 
 Como consequência de sua simplicidade e natureza repetitiva, branches e merges não são mais algo a se temer. Ferramentas de controle de versão deveriam, acima de tudo ,auxiliar na criação de branches e merges.
 
-Mas chega de falar sobre as ferramentas, vamos seguir para o modelo de desenvolvimento. O modelo que vou apresentar aqui não passa de um **conjunto de procedimentos que todo o membro da equipe deve seguir,** para chegar a um processo gerenciado de desenvolvimento de software.
+Mas chega de falar sobre as ferramentas, vamos seguir para o modelo de desenvolvimento. O modelo que vou apresentar é, essencialmente, apenas um **conjunto de procedimentos que todo o membro da equipe deve seguir** para chegar a um processo gerenciado de desenvolvimento de software.
 
 ## Descentralizado mas centralizado
 
@@ -25,7 +25,7 @@ A configuração de repositório que usamos e que funciona bem com este modelo d
 
 <p align="center"><img height="361" src="https://nvie.com/img/centr-decentr@2x.png"></p>
 
-Cada desenvolvedor faz *pull* e *push* de e para o `origin`. Mas além desse relacionamento centralizado de push-pull, cada desenvolvedor pode também baixar (pull) alterações diretamente de outros colegas, formando sub-equipes. Isto pode ser útil, por exemplo, para trabalhar com dois ou mais desenvolvedores em uma grande nova *feature*, antes de enviar o trabalho em andamento para o `origin` prematuramente. Na figura acima, há sub-equipes da Alice e Bob, Alice e David, e Clair e David.
+Cada desenvolvedor faz *pull* e *push* de e para o `origin`. Mas além desse relacionamento centralizado de push-pull, cada desenvolvedor pode também obter (pull) alterações diretamente de outros colegas, formando sub-equipes. Isto pode ser útil, por exemplo, para trabalhar com dois ou mais desenvolvedores em uma grande *feature* nova, antes de enviar o trabalho em andamento para o `origin` prematuramente. Na figura acima, há sub-equipes da Alice e Bob, Alice e David, e Clair e David.
 
 Tecnicamente, isso significa apenas que Alice definiu um remoto do Git chamado `bob`, apontando para o repositório do Bob, e vice-versa.
 
@@ -44,13 +44,13 @@ Consideramos `origin/master` como a branch principal na qual o código fonte em 
 
 Consideramos `origin/develop` como a branch principal na qual o código fonte em `HEAD` reflete sempre um estado com as últimas alterações prontas para o próximo *release*. Alguns a chamariam de "branch de integração". É daqui que devem ser gerados os builds diários automáticos.
 
-Quando o código fonte na branch `develop` atinge um ponto estável e está pronto para ser lançado, todas as alterações devem ser incorporadas (merge) à `master` e então rotuladas (tag) com um número de release. Discutiremos mais adiante como isto é feito em detalhes.
+Quando o código fonte na branch `develop` atinge um ponto estável e está pronto para ser lançado, todas as alterações devem ser incorporadas de volta (merge) à `master` e então rotuladas (tag) com um número de release. Discutiremos mais adiante como isto é feito em detalhes.
 
-Dessa forma, cada vez que alterações são incorporadas à `master` considera-se de um novo release de produção, *por definição*. Tendemos a ser bem rigorosos quanto a isto então, teoricamente, poderíamos usar um script de hook do Git para automaticamente fazer o build e enviar nosso software para os servidores de produção, toda vez que for feito um commit na `master`.
+Dessa forma, cada vez que alterações são incorporadas à `master` considera-se um novo release de produção, *por definição*. Tendemos a ser bem rigorosos quanto a isto então, teoricamente, poderíamos usar um script de hook do Git para fazer o build e enviar nosso software para os servidores de produção automaticamente, toda vez que for feito um commit na `master`.
 
-## Supporting branches
+## Branches de apoio
 
-Next to the main branches `master` and `develop`, our development model uses a variety of supporting branches to aid parallel development between team members, ease tracking of features, prepare for production releases and to assist in quickly fixing live production problems. Unlike the main branches, these branches always have a limited life time, since they will be removed eventually.
+Além das branches principais `master` e `develop`, nosso modelo de desenvolvimento utiliza uma variedade de branches de apoio para auxiliar o desenvolvimento paralelo entre membros da equipe, facilitar o rastreamento de features, preparar para releases de produção e possibilitar a correção rápida de problemas no código em produção. Ao contrário das principais, estas branches têm sempre um tempo de vida limitado e serão eventualmente removidas.
 
 The different types of branches we may use are:
 
