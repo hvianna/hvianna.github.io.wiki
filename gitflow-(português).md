@@ -1,23 +1,15 @@
 
-# Um modelo bem-sucedido de branches para Git
+# Um modelo bem-sucedido de branches para Git ("gitflow")
 
-Por [Vincent Driessen](https://nvie.com/about/)
-em 5 de janeiro de 2010 [(Post original em inglês)](https://nvie.com/posts/a-successful-git-branching-model/)<br>
-Traduzido por [Henrique Vianna](https://github.com/hvianna/) em 3 de janeiro de 2019.
-
-Neste post apresento o modelo de desenvolvimento que introduzi para alguns de meus projetos (tanto no trabalho como particulares) há cerca de um ano, e que se mostrou muito bem sucedido. Já faz algum tempo que eu pretendia escrever sobre isto, mas ainda não tinha encontrado tempo de fazê-lo detalhadamente, até agora. Não vou falar sobre os detalhes de nenhum projeto, apenas sobre a estratégia de criação das branches e a gestão dos releases.
+Resumo traduzido por [Henrique Vianna](https://github.com/hvianna/) do [post original em inglês](https://nvie.com/posts/a-successful-git-branching-model/) de [Vincent Driessen](https://nvie.com/about/)
 
 <p align="center"><img height="762" src="https://nvie.com/img/git-model@2x.png"></p>
 
-## Por que git?
+O Git mudou a forma de pensar dos desenvolvedores quanto a merges e branches. Do mundo do CVS/Subversion clássico de onde eu vim, merge e branch sempre foram considerados um pouco assustadores ("cuidado com conflitos de merge, eles mordem!") e algo que você faz apenas de vez em quando.
 
-Para uma discussão detalhada sobre os prós e contras do Git comparado a sistemas centralizados de controle de código-fonte, consulte a [web](http://git.or.cz/gitwiki/GitSvnComparsion). Há muitas discussões acaloradas por aí. Como desenvolvedor, eu prefiro o Git a todas as outras ferramentas disponíveis atualmente. O Git mudou a forma de pensar dos desenvolvedores quanto a merges e branches. Do mundo do CVS/Subversion clássico de onde eu vim, merge e branch sempre foram considerados um pouco assustadores ("cuidado com conflitos de merge, eles mordem!") e algo que você faz apenas de vez em quando.
+Mas com o Git estas ações são extremamente baratas e simples, e são consideradas partes centrais de seu fluxo de trabalho *diário*, na verdade.
 
-Mas com o Git estas ações são extremamente baratas e simples, e são consideradas partes centrais de seu fluxo de trabalho *diário*, na verdade. Por exemplo, em [livros](http://svnbook.red-bean.com/) de CVS/Subversion, branch e merge são discutidos pela primeira vez nos capítulos finais (para usuários avançados), enquanto [qualquer](http://book.git-scm.com/) [livro](http://pragprog.com/titles/tsgit/pragmatic-version-control-using-git) de [Git](http://github.com/progit/progit) já aborda o assunto no capítulo 3 (conceitos básicos).
-
-Como consequência de sua simplicidade e natureza repetitiva, branches e merges não são mais algo a se temer. Ferramentas de controle de versão deveriam, acima de tudo ,auxiliar na criação de branches e merges.
-
-Mas chega de falar sobre as ferramentas, vamos seguir para o modelo de desenvolvimento. O modelo que vou apresentar é, essencialmente, apenas um **conjunto de procedimentos que todo o membro da equipe deve seguir** para chegar a um processo gerenciado de desenvolvimento de software.
+O modelo apresentado aqui é, essencialmente, apenas um **conjunto de procedimentos que todo o membro da equipe deve seguir** para que se obtenha um processo gerenciado de desenvolvimento de software.
 
 ## Descentralizado mas centralizado
 
@@ -38,11 +30,9 @@ O núcleo deste modelo de desenvolvimento é altamente inspirado em modelos já 
 * `master`
 * `develop`
 
-Todo usuário de Git já deve estar familiarizado com a branch `master` no `origin`. Paralela à branch `master`, existe outra branch chamada `develop`.
+Na branch `origin/master` o código fonte em `HEAD` reflete sempre um estado **pronto para produção.**
 
-Consideramos `origin/master` como a branch principal na qual o código fonte em `HEAD` reflete sempre um estado *pronto para produção*.
-
-Consideramos `origin/develop` como a branch principal na qual o código fonte em `HEAD` reflete sempre um estado com as últimas alterações prontas para o próximo *release*. Alguns a chamariam de "branch de integração". É daqui que devem ser gerados os builds diários automáticos.
+Na branch `origin/develop` o código fonte em `HEAD` reflete sempre um estado com as últimas alterações **prontas para o próximo _release_.** Alguns a chamariam de "branch de integração". É daqui que devem ser gerados os builds diários automáticos.
 
 Quando o código fonte na branch `develop` atinge um ponto estável e está pronto para ser lançado, todas as alterações devem ser incorporadas de volta (merge) à `master` e então rotuladas (tag) com um número de release. Discutiremos mais adiante como isto é feito em detalhes.
 
