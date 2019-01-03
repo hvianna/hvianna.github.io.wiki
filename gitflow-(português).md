@@ -2,7 +2,7 @@
 # Um modelo bem-sucedido de branches para Git
 
 Por [Vincent Driessen](https://nvie.com/about/)
-em 5 de janeiro de 2010 [(Post original em inglês)](https://nvie.com/posts/a-successful-git-branching-model/)
+em 5 de janeiro de 2010 [(Post original em inglês)](https://nvie.com/posts/a-successful-git-branching-model/)<br>
 Traduzido por [Henrique Vianna](https://github.com/hvianna/) em 3 de janeiro de 2019.
 
 Neste post apresento o modelo de desenvolvimento que introduzi para alguns de meus projetos (tanto no trabalho como particulares) há cerca de um ano, e que se mostrou muito bem sucedido. Já faz algum tempo que eu pretendia escrever sobre isto, mas ainda não tinha encontrado tempo de fazê-lo detalhadamente, até agora. Não vou falar sobre os detalhes de nenhum projeto, apenas sobre a estratégia de criação das *branches* e a gestão dos *releases*.
