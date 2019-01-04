@@ -9,11 +9,11 @@ O modelo apresentado aqui é, essencialmente, apenas um **conjunto de procedimen
 
 ## Descentralizado mas centralizado
 
-A configuração de repositório sugerida para este modelo é baseada em um repositório "verdade" central. Observe que este repositório é apenas *considerado* como sendo o central (como o Git é um [DVCS](https://en.wikipedia.org/wiki/Distributed_version_control), do ponto de vista técnico não existe um repositório central). Vamos chamar este repositório de `origin`, pois é um nome familiar a todos os usuários de Git.
+A configuração de repositório sugerida para este modelo é baseada em um repositório "verdade" central. Vamos chamar este repositório de `origin`, pois é um nome familiar a todos os usuários de Git.
 
 <p align="center"><img height="361" src="https://nvie.com/img/centr-decentr@2x.png"></p>
 
-Desenvolvedores também podem trocar alterações diretamente com outros colegas, formando sub-equipes. Para isto, basta definir um remoto do Git que aponte para o repositório do colega. Isto pode ser útil, por exemplo, para trabalhar com dois ou mais desenvolvedores em uma grande *feature* nova, antes de enviar o trabalho em andamento para o `origin` prematuramente.
+Desenvolvedores também podem trocar alterações diretamente entre si, formando sub-equipes. Para isto, basta definir um remoto do Git que aponte para o repositório do colega. Isto pode ser útil, por exemplo, para trabalhar com dois ou mais desenvolvedores em uma grande *feature* nova, antes de enviar o trabalho em andamento para o `origin` prematuramente.
 
 ## As branches principais
 
@@ -32,7 +32,8 @@ Dessa forma, cada vez que alterações são incorporadas à `master` considera-s
 
 ## Branches de apoio
 
-Ao contrário das principais, estas branches têm um tempo de vida limitado e serão eventualmente removidas.
+Além das branches principais, este modelo utiliza três tipos de branches auxiliares, com propósitos específicos.
+Ao contrário das principais, estas branches têm um tempo de vida limitado e serão eventualmente removidas. São elas:
 
 * Branches de funcionalidades (*features*)
 * Branches de lançamentos (*releases*)
@@ -56,8 +57,8 @@ Branches de funcionalidades tipicamente existem apenas nos repositórios dos des
 Ao iniciar o trabalho em uma nova funcionalidade, crie uma branch a partir da `develop`.
 
 ```
-$ git checkout -b myfeature develop
-Switched to a new branch "myfeature"
+$ git checkout -b minha-funcionalidade develop
+Switched to a new branch "minha-funcionalidade"
 ```
 
 ### Incorporando uma funcionalidade pronta à develop
@@ -67,11 +68,11 @@ Funcionalidades concluídas podem ser mescladas de volta à branch `develop` par
 ```
 $ git checkout develop
 Switched to branch 'develop'
-$ git merge --no-ff myfeature
+$ git merge --no-ff minha-funcionalidade
 Updating ea1b82a..05e9557
 (Summary of changes)
-$ git branch -d myfeature
-Deleted branch myfeature (was 05e9557).
+$ git branch -d minha-funcionalidade
+Deleted branch minha-funcionalidade (was 05e9557).
 $ git push origin develop
 ```
 
@@ -79,7 +80,7 @@ O flag `--no-ff` faz com que o merge sempre crie um novo objeto de commit, mesmo
 
 <p align="center"><img height="423" src="https://nvie.com/img/merge-without-ff@2x.png"></p>
 
-No segundo caso, é impossível ver no histórico do Git quais commits contribuiram para implementar uma funcionalidade — você precisaria ler todas as mensagens de log manualmente. Reverter uma funcionalidade inteira (isto é, um grupo de commits) é uma verdadeira dor-de-cabeça nesse caso, enquanto que é facilmente executável se o flag `--no-ff` for utilizado.
+No segundo caso, é impossível ver no histórico do Git quais commits contribuiram para implementar uma funcionalidade — você precisaria ler todas as mensagens de log manualmente. **Reverter uma funcionalidade inteira (isto é, um grupo de commits) é uma verdadeira dor-de-cabeça no segundo caso, mas é facilmente executável se o flag `--no-ff` for utilizado.**
 
 ## Branches de lançamento (*releases*)
 
