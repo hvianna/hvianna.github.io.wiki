@@ -7,6 +7,14 @@ Resumo traduzido por [Henrique Vianna](https://github.com/hvianna/) do [post ori
 
 O modelo apresentado aqui é, essencialmente, apenas um **conjunto de procedimentos que todo o membro da equipe deve seguir** para que se obtenha um processo gerenciado de desenvolvimento de software.
 
+## Descentralizado mas centralizado
+
+A configuração de repositório sugerida para este modelo é baseada em um repositório "verdade" central. Observe que este repositório é apenas *considerado* como sendo o central (como o Git é um [DVCS](https://en.wikipedia.org/wiki/Distributed_version_control), do ponto de vista técnico não existe um repositório central). Vamos chamar este repositório de `origin`, pois é um nome familiar a todos os usuários de Git.
+
+<p align="center"><img height="361" src="https://nvie.com/img/centr-decentr@2x.png"></p>
+
+Desenvolvedores também podem trocar alterações diretamente com outros colegas, formando sub-equipes. Para isto, basta definir um remoto do Git que aponte para o repositório do colega. Isto pode ser útil, por exemplo, para trabalhar com dois ou mais desenvolvedores em uma grande *feature* nova, antes de enviar o trabalho em andamento para o `origin` prematuramente.
+
 ## As branches principais
 
 O repositório central abriga duas branches principais, as quais possuem um tempo de vida infinito:
@@ -71,7 +79,7 @@ O flag `--no-ff` faz com que o merge sempre crie um novo objeto de commit, mesmo
 
 <p align="center"><img height="423" src="https://nvie.com/img/merge-without-ff@2x.png"></p>
 
-No segundo caso, é impossível ver no histórico do Git quais commits contribuiram para implementar uma funcionalidade — você precisaria ler todas as mensagens de log manualmente. Reverter uma funcionalidade inteira (isto é, um grupo de commits) é uma verdadeira dor de cabeça nesse caso, enquanto é facilmente exequível se o flag `--no-ff` for utilizado.
+No segundo caso, é impossível ver no histórico do Git quais commits contribuiram para implementar uma funcionalidade — você precisaria ler todas as mensagens de log manualmente. Reverter uma funcionalidade inteira (isto é, um grupo de commits) é uma verdadeira dor-de-cabeça nesse caso, enquanto que é facilmente executável se o flag `--no-ff` for utilizado.
 
 ## Branches de lançamento (*releases*)
 
@@ -102,9 +110,9 @@ $ git commit -a -m "Versão atualizada para 1.2"
 1 files changed, 1 insertions(+), 1 deletions(-)
 ```
 
-Após criarmos a nova branch e fazer o checkout para ela, nós atualizamos o número da versão. Aqui, `bump-version.sh` é um script shell fictício que altera alguns arquivos para refletir a nova versão. Obviamente esta pode ser uma alteração manual — o ponto é que alguns arquivos são atualizados. Então é feito o commit da atualização de versão.
+Após criarmos a nova branch e passarmos para ela, nós atualizamos o número da versão. Aqui, `bump-version.sh` é um script shell fictício que altera alguns arquivos para refletir a nova versão. Obviamente esta pode ser uma alteração manual — o ponto é que alguns arquivos são atualizados. Então é feito o commit da atualização de versão.
 
-Esta nova branch pode existir por algum tempo, até que o lançamento esteja pronto para ser feito. Durante este tempo, correções de bugs podem ser aplicados nesta branch ao invés de na `develop`. Adicionar novas funcionalidades aqui é estritamente proibido. Estas devem ser mescladas à `develop` e, portanto, aguardarem o próximo lançamento.
+Esta nova branch pode existir por algum tempo, até que o lançamento esteja pronto para ser feito. Durante este tempo, correções de bugs podem ser aplicadas nesta branch ao invés de na `develop`. Adicionar novas funcionalidades aqui é estritamente proibido. Estas devem ser mescladas à `develop` e, portanto, deverão aguardar o próximo lançamento.
 
 ### Finalizando uma branch de lançamento
 
@@ -181,49 +189,34 @@ $ git commit -m "Corrigido problema grave no produção"
 
 ### Finalizando uma branch de correção
 
-When finished, the bugfix needs to be merged back into `master`, but also needs to be merged back into `develop`, in order to safeguard that the bugfix is included in the next release as well. This is completely similar to how release branches are finished.
+Quando finalizada, a correção precisa ser mesclada de volta à `master`, e também à `develop`, para garantir que a correção seja incluída também no próximo lançamento. Isto é muito semelhante à finalização das branches de lançamento.
 
-First, update `master` and tag the release.
+Primeiro, atualize a `master` e rotule o lançamento.
 
 ```
 $ git checkout master
 Switched to branch 'master'
 $ git merge --no-ff hotfix-1.2.1
 Merge made by recursive.
-(Summary of changes)
+(Resumo das alterações)
 $ git tag -a 1.2.1
 ```
 
-> Edit: You might as well want to use the `-s` or `-u <key>` flags to sign your tag cryptographically.
-
-Next, include the bugfix in `develop`, too:
+A seguir, inclua a correção na `develop` também:
 
 ```
 $ git checkout develop
 Switched to branch 'develop'
 $ git merge --no-ff hotfix-1.2.1
 Merge made by recursive.
-(Summary of changes)
+(Resumo das alterações)
 ```
 
-The one exception to the rule here is that, when a release branch currently exists, the hotfix changes need to be merged into that release branch, instead of `develop`. Back-merging the bugfix into the release branch will eventually result in the bugfix being merged into `develop` too, when the release branch is finished. (If work in `develop` immediately requires this bugfix and cannot wait for the release branch to be finished, you may safely merge the bugfix into `develop` now already as well.)
+A única exceção a esta regra é que, quando houver uma branch de *release* em andamento, a correção deve ser mesclada à branch de *release*, ao invés da `develop`. Quando a branch de *release* for finalizada, as correções serão mescladas à `develop`. Se o trabalho na `develop` necessitar da correção imediatamente e não puder aguardar a finalização da branch de *release*, você pode tranquilamente mesclar a correção à `develop` neste momento também.
 
-Finally, remove the temporary branch:
+Por fim, remova a branch temporária:
 
 ```
 $ git branch -d hotfix-1.2.1
 Deleted branch hotfix-1.2.1 (was abbe5d6).
 ```
-
-
-
-## Descentralizado mas centralizado
-
-A configuração de repositório que usamos e que funciona bem com este modelo de branches, é aquele com um repositório "verdade" central. Observe que este repositório é apenas *considerado* como sendo o central (como o Git é um [DVCS](https://en.wikipedia.org/wiki/Distributed_version_control), do ponto de vista técnico não existe um repositório central). Vamos chamar este repositório de `origin`, uma vez que este é um nome familiar a todos os usuários de Git.
-
-<p align="center"><img height="361" src="https://nvie.com/img/centr-decentr@2x.png"></p>
-
-Cada desenvolvedor faz *pull* e *push* de e para o `origin`. Mas além desse relacionamento centralizado de push-pull, cada desenvolvedor pode também obter (pull) alterações diretamente de outros colegas, formando sub-equipes. Isto pode ser útil, por exemplo, para trabalhar com dois ou mais desenvolvedores em uma grande *feature* nova, antes de enviar o trabalho em andamento para o `origin` prematuramente. Na figura acima, há sub-equipes da Alice e Bob, Alice e David, e Clair e David.
-
-Tecnicamente, isso significa apenas que Alice definiu um remoto do Git chamado `bob`, apontando para o repositório do Bob, e vice-versa.
-
