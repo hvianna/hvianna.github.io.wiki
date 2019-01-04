@@ -5,80 +5,56 @@ Resumo traduzido por [Henrique Vianna](https://github.com/hvianna/) do [post ori
 
 <p align="center"><img height="762" src="https://nvie.com/img/git-model@2x.png"></p>
 
-O Git mudou a forma de pensar dos desenvolvedores quanto a merges e branches. Do mundo do CVS/Subversion clássico de onde eu vim, merge e branch sempre foram considerados um pouco assustadores ("cuidado com conflitos de merge, eles mordem!") e algo que você faz apenas de vez em quando.
-
-Mas com o Git estas ações são extremamente baratas e simples, e são consideradas partes centrais de seu fluxo de trabalho *diário*, na verdade.
-
 O modelo apresentado aqui é, essencialmente, apenas um **conjunto de procedimentos que todo o membro da equipe deve seguir** para que se obtenha um processo gerenciado de desenvolvimento de software.
-
-## Descentralizado mas centralizado
-
-A configuração de repositório que usamos e que funciona bem com este modelo de branches, é aquele com um repositório "verdade" central. Observe que este repositório é apenas *considerado* como sendo o central (como o Git é um [DVCS](https://en.wikipedia.org/wiki/Distributed_version_control), do ponto de vista técnico não existe um repositório central). Vamos chamar este repositório de `origin`, uma vez que este é um nome familiar a todos os usuários de Git.
-
-<p align="center"><img height="361" src="https://nvie.com/img/centr-decentr@2x.png"></p>
-
-Cada desenvolvedor faz *pull* e *push* de e para o `origin`. Mas além desse relacionamento centralizado de push-pull, cada desenvolvedor pode também obter (pull) alterações diretamente de outros colegas, formando sub-equipes. Isto pode ser útil, por exemplo, para trabalhar com dois ou mais desenvolvedores em uma grande *feature* nova, antes de enviar o trabalho em andamento para o `origin` prematuramente. Na figura acima, há sub-equipes da Alice e Bob, Alice e David, e Clair e David.
-
-Tecnicamente, isso significa apenas que Alice definiu um remoto do Git chamado `bob`, apontando para o repositório do Bob, e vice-versa.
 
 ## As branches principais
 
-<img align="right" height="402" src="https://nvie.com/img/main-branches@2x.png">
-
-O núcleo deste modelo de desenvolvimento é altamente inspirado em modelos já existentes. O repositório central abriga duas branches principais, com tempo de vida infinito:
+O repositório central abriga duas branches principais, as quais possuem um tempo de vida infinito:
 
 * `master`
 * `develop`
 
 Na branch `origin/master` o código fonte em `HEAD` reflete sempre um estado **pronto para produção.**
 
-Na branch `origin/develop` o código fonte em `HEAD` reflete sempre um estado com as últimas alterações **prontas para o próximo _release_.** Alguns a chamariam de "branch de integração". É daqui que devem ser gerados os builds diários automáticos.
+Na branch `origin/develop` o código fonte em `HEAD` reflete sempre um estado com as últimas alterações **prontas para o próximo _release_.** Alguns chamariam esta branch de "branch de integração". É daqui que devem ser gerados os builds diários automáticos.
 
-Quando o código fonte na branch `develop` atinge um ponto estável e está pronto para ser lançado, todas as alterações devem ser incorporadas de volta (merge) à `master` e então rotuladas (tag) com um número de release. Discutiremos mais adiante como isto é feito em detalhes.
+Quando o código fonte na branch `develop` atinge um ponto estável e está pronto para ser lançado, todas as alterações devem ser incorporadas de volta (merge) à `master` e então rotuladas (tag) com um número de release.
 
-Dessa forma, cada vez que alterações são incorporadas à `master` considera-se um novo release de produção, *por definição*. Tendemos a ser bem rigorosos quanto a isto então, teoricamente, poderíamos usar um script de hook do Git para fazer o build e enviar nosso software para os servidores de produção automaticamente, toda vez que for feito um commit na `master`.
+Dessa forma, cada vez que alterações são incorporadas à `master` considera-se um novo release de produção, *por definição*. Se seguirmos essa regra rigorosamente, podemos usar um script de hook do Git para fazer o build e enviar nosso software para os servidores de produção automaticamente, toda vez que for feito um commit na `master`.
 
 ## Branches de apoio
 
-Além das branches principais `master` e `develop`, nosso modelo de desenvolvimento utiliza uma variedade de branches de apoio para auxiliar o desenvolvimento paralelo entre membros da equipe, facilitar o rastreamento de features, preparar para releases de produção e possibilitar a correção rápida de problemas no código em produção. Ao contrário das principais, estas branches têm sempre um tempo de vida limitado e serão eventualmente removidas.
+Ao contrário das principais, estas branches têm um tempo de vida limitado e serão eventualmente removidas.
 
-The different types of branches we may use are:
+* Branches de funcionalidades (*features*)
+* Branches de lançamentos (*releases*)
+* Branches de correções (*hotfixes*)
 
-* Feature branches
-* Release branches
-* Hotfix branches
+## Branches de funcionalidades (*features*)
 
-Each of these branches have a specific purpose and are bound to strict rules as to which branches may be their originating branch and which branches must be their merge targets. We will walk through them in a minute.
-
-By no means are these branches “special” from a technical perspective. The branch types are categorized by how we *use* them. They are of course plain old Git branches.
-
-## Feature branches
-
-<img align="right" height="357" src="https://nvie.com/img/fb@2x.png">
-
-May branch off from:<br>
+Podem se originar de:<br>
 &ensp; &ensp; `develop`<br>
-Must merge back into:<br>
+Devem ser mescladas de volta a:<br>
 &ensp; &ensp; `develop`<br>
-Branch naming convention:<br>
-&ensp; &ensp; anything except `master`, `develop`, `release-*`, or `hotfix-*`
+Convenção de nome:<br>
+&ensp; &ensp; qualquer coisa exceto `master`, `develop`, `release-*`, ou `hotfix-*`
 
-Feature branches (or sometimes called topic branches) are used to develop new features for the upcoming or a distant future release. When starting development of a feature, the target release in which this feature will be incorporated may well be unknown at that point. The essence of a feature branch is that it exists as long as the feature is in development, but will eventually be merged back into `develop` (to definitely add the new feature to the upcoming release) or discarded (in case of a disappointing experiment).
+Branches de funcionalidades são utilizadas para desenvolver novas funcionalidades para um lançamento próximo ou em um futuro mais distante. **Ao iniciar o desenvolvimento de uma funcionalidade não é necessário saber exatamente qual a versão alvo para o seu lançamento.** A branch de uma *feature* existe enquanto a funcionalidade estiver em desenvolvimento e será, em algum momento, incorporada de volta à `develop` (para adicionar a nova funcionalidade definitivamente ao software) ou descartada (caso um experimento não tenha sido satisfatório).
 
-Feature branches typically exist in developer repos only, not in `origin`.
+Branches de funcionalidades tipicamente existem apenas nos repositórios dos desenvolvedores, não no `origin`.
 
-### Creating a feature branch
+### Criando uma branch de funcionalidade
 
-When starting work on a new feature, branch off from the `develop` branch.
+Ao iniciar o trabalho em uma nova funcionalidade, crie uma branch a partir da `develop`.
 
 ```
 $ git checkout -b myfeature develop
 Switched to a new branch "myfeature"
 ```
 
-### Incorporating a finished feature on develop
+### Incorporando uma funcionalidade pronta à develop
 
-Finished features may be merged into the `develop` branch to definitely add them to the upcoming release:
+Funcionalidades concluídas podem ser mescladas de volta à branch `develop` para adicioná-las definitivamente ao próximo lançamento:
 
 ```
 $ git checkout develop
@@ -91,125 +67,119 @@ Deleted branch myfeature (was 05e9557).
 $ git push origin develop
 ```
 
-The `--no-ff` flag causes the merge to always create a new commit object, even if the merge could be performed with a fast-forward. This avoids losing information about the historical existence of a feature branch and groups together all commits that together added the feature. Compare:
+O flag `--no-ff` faz com que o merge sempre crie um novo objeto de commit, mesmo que ele possa ser realizado com um fast-forward. Isto evita que se perca informação sobre a existência de uma branch de funcionalidade e agrupa todos os commits que criaram aquela funcionalidade. Compare:
 
 <p align="center"><img height="423" src="https://nvie.com/img/merge-without-ff@2x.png"></p>
 
-In the latter case, it is impossible to see from the Git history which of the commit objects together have implemented a feature—you would have to manually read all the log messages. Reverting a whole feature (i.e. a group of commits), is a true headache in the latter situation, whereas it is easily done if the `--no-ff` flag was used.
+No segundo caso, é impossível ver no histórico do Git quais commits contribuiram para implementar uma funcionalidade — você precisaria ler todas as mensagens de log manualmente. Reverter uma funcionalidade inteira (isto é, um grupo de commits) é uma verdadeira dor de cabeça nesse caso, enquanto é facilmente exequível se o flag `--no-ff` for utilizado.
 
-Yes, it will create a few more (empty) commit objects, but the gain is much bigger than the cost.
+## Branches de lançamento (*releases*)
 
-## Release branches
-
-May branch off from:<br>
+Podem se originar de:<br>
 &ensp; &ensp; `develop`<br>
-Must merge back into:<br>
-&ensp; &ensp; `develop` and `master`<br>
-Branch naming convention:<br>
+Devem ser mescladas de volta a:<br>
+&ensp; &ensp; `develop` e `master`<br>
+Convenção de nomes:<br>
 &ensp; &ensp; `release-*`
 
-Release branches support preparation of a new production release. They allow for last-minute dotting of i’s and crossing t’s. Furthermore, they allow for minor bug fixes and preparing meta-data for a release (version number, build dates, etc.). By doing all of this work on a release branch, the `develop` branch is cleared to receive features for the next big release.
+Branches de *release* auxiliam na preparação de um novo lançamento para produção. Elas permitem ajustes e correções de última hora, bem como preparação de meta-dados para um lançamento (número de versão, data de build, etc.). Fazer este trabalho em uma branch de *release* deixa a branch `develop` livre para receber funcionalidades para o próximo grande lançamento.
 
-The key moment to branch off a new release branch from `develop` is when develop (almost) reflects the desired state of the new release. At least all features that are targeted for the release-to-be-built must be merged in to `develop` at this point in time. All features targeted at future releases may not—they must wait until after the release branch is branched off.
+O momento chave de criar uma nova branch de *release* é quando a `develop` está quase no estado desejado para o novo lançamento. Pelo menos todas as funcionalidades que estavam planejadas para o lançamento já devem estar mescladas à `develop` neste momento. Funcionalidades planejadas para lançamentos futuros não — estas devem esperar até que a branch de *release* seja criada.
 
-It is exactly at the start of a release branch that the upcoming release gets assigned a version number—not any earlier. Up until that moment, the `develop` branch reflected changes for the “next release”, but it is unclear whether that “next release” will eventually become 0.3 or 1.0, until the release branch is started. That decision is made on the start of the release branch and is carried out by the project’s rules on version number bumping.
+É exatamente no início de uma branch de *release* que o futuro lançamento recebe um número de versão — não antes disso.
 
-### Creating a release branch
+### Criando uma branch de lançamento
 
-Release branches are created from the `develop` branch. For example, say version 1.1.5 is the current production release and we have a big release coming up. The state of `develop` is ready for the “next release” and we have decided that this will become version 1.2 (rather than 1.1.6 or 2.0). So we branch off and give the release branch a name reflecting the new version number:
+Branches de lançamento são criadas a partir da branch `develop`. Por exemplo, digamos que a versão 1.1.5 é a atual versão de produção e nós temos um grande lançamento a fazer. A `develop` neste momento está pronta para o "próximo lançamento" e decidimos que esta será a versão 1.2 (ao invés de 1.1.6 ou 2.0). Então criamos a branch com um nome que reflete o novo número de versão:
 
 ```
 $ git checkout -b release-1.2 develop
 Switched to a new branch "release-1.2"
 $ ./bump-version.sh 1.2
 Files modified successfully, version bumped to 1.2.
-$ git commit -a -m "Bumped version number to 1.2"
-[release-1.2 74d9424] Bumped version number to 1.2
+$ git commit -a -m "Versão atualizada para 1.2"
+[release-1.2 74d9424] Versão atualizada para 1.2
 1 files changed, 1 insertions(+), 1 deletions(-)
 ```
 
-After creating a new branch and switching to it, we bump the version number. Here, `bump-version.sh` is a fictional shell script that changes some files in the working copy to reflect the new version. (This can of course be a manual change—the point being that some files change.) Then, the bumped version number is committed.
+Após criarmos a nova branch e fazer o checkout para ela, nós atualizamos o número da versão. Aqui, `bump-version.sh` é um script shell fictício que altera alguns arquivos para refletir a nova versão. Obviamente esta pode ser uma alteração manual — o ponto é que alguns arquivos são atualizados. Então é feito o commit da atualização de versão.
 
-This new branch may exist there for a while, until the release may be rolled out definitely. During that time, bug fixes may be applied in this branch (rather than on the `develop` branch). Adding large new features here is strictly prohibited. They must be merged into `develop`, and therefore, wait for the next big release.
+Esta nova branch pode existir por algum tempo, até que o lançamento esteja pronto para ser feito. Durante este tempo, correções de bugs podem ser aplicados nesta branch ao invés de na `develop`. Adicionar novas funcionalidades aqui é estritamente proibido. Estas devem ser mescladas à `develop` e, portanto, aguardarem o próximo lançamento.
 
-### Finishing a release branch
+### Finalizando uma branch de lançamento
 
-When the state of the release branch is ready to become a real release, some actions need to be carried out. First, the release branch is merged into `master` (since every commit on `master` is a new release *by definition*, remember). Next, that commit on `master` must be tagged for easy future reference to this historical version. Finally, the changes made on the release branch need to be merged back into `develop`, so that future releases also contain these bug fixes.
+Quando a branch de *release* está pronta para se tornar um lançamento de fato, algumas ações devem ser tomadas. Primeiro, a branch de lançamento deve ser mesclada de volta à `master`. A seguir, este commit na `master` deve ser rotulado (criar uma tag) para facilitar referências futuras a esta versão. E por fim, as alterações desta branch de *release* devem ser mescladas de volta à `develop`, para que futuros lançamentos também contenham as correções realizadas.
 
-The first two steps in Git:
+Os primeiros dois passos no Git:
 
 ```
 $ git checkout master
 Switched to branch 'master'
 $ git merge --no-ff release-1.2
 Merge made by recursive.
-(Summary of changes)
+(Resumo das alterações)
 $ git tag -a 1.2
 ```
 
-The release is now done, and tagged for future reference.
+O lançamento agora está feito, e rotulado para referências futuras.
 
-> Edit: You might as well want to use the `-s` or `-u <key>` flags to sign your tag cryptographically.
-
-To keep the changes made in the release branch, we need to merge those back into `develop`, though. In Git:
+Para manter as alterações feitas na branch de *release*, precisamos mesclá-las de volta à `develop`. No Git:
 
 ```
 $ git checkout develop
 Switched to branch 'develop'
 $ git merge --no-ff release-1.2
 Merge made by recursive.
-(Summary of changes)
+(Resumo das alterações)
 ```
 
-This step may well lead to a merge conflict (probably even, since we have changed the version number). If so, fix it and commit.
+Este passo pode gerar um conflito no merge (provavelmente, uma vez que alteramos o número da versão). Caso isso aconteça, corrija e faça o commit.
 
-Now we are really done and the release branch may be removed, since we don’t need it anymore:
+Agora realmente terminamos e a branch de *release* pode ser removida, uma vez que não precisaremos mais dela:
 
 ```
 $ git branch -d release-1.2
 Deleted branch release-1.2 (was ff452fe).
 ```
 
-## Hotfix branches
+## Branches de correções (*hotfixes*)
 
-<img align="right" height="426" src="https://nvie.com/img/hotfix-branches@2x.png">
-
-May branch off from:<br>
+Podem se originar de:<br>
 &ensp; &ensp; `master`<br>
-Must merge back into:<br>
-&ensp; &ensp; `develop` and `master`<br>
-Branch naming convention:<br>
+Devem ser mescladas de volta à:<br>
+&ensp; &ensp; `develop` e `master`<br>
+Convenção de nomes:<br>
 &ensp; &ensp; `hotfix-*`
 
-Hotfix branches are very much like release branches in that they are also meant to prepare for a new production release, albeit unplanned. They arise from the necessity to act immediately upon an undesired state of a live production version. When a critical bug in a production version must be resolved immediately, a hotfix branch may be branched off from the corresponding tag on the master branch that marks the production version.
+Branches de *hotfix* são muito parecidas com branches de *release*, pois também servem para preparar um novo lançamento de produção, embora não planejado. Estas branches surgem da necessidade de agir imediatamente ante um estado indesejado em uma versão de produção. Quando um bug em uma versão de produção necessita ser corrigido rapidamente, pode-se criar uma branch de correção a partir da tag na branch `master` que marca a versão de produção desejada.
 
-The essence is that work of team members (on the `develop` branch) can continue, while another person is preparing a quick production fix.
+A ideia é que o trabalho da equipe possa continuar na branch `develop`, enquanto outra pessoa prepara uma correção rápida para produção.
 
-### Creating the hotfix branch
+### Criando uma branch de correção
 
-Hotfix branches are created from the `master` branch. For example, say version 1.2 is the current production release running live and causing troubles due to a severe bug. But changes on `develop` are yet unstable. We may then branch off a hotfix branch and start fixing the problem:
+Branches de correção são criadas a partir da branch `master`. Digamos que a versão 1.2 é o lançamento atual rodando no servidor de produção e está gerando erros devido a um bug grave. Mas as alterações na `develop` ainda estão instáveis.  Podemos então criar uma branch de *hotfix* e começar a corrigir o problema:
 
 ```
 $ git checkout -b hotfix-1.2.1 master
 Switched to a new branch "hotfix-1.2.1"
 $ ./bump-version.sh 1.2.1
 Files modified successfully, version bumped to 1.2.1.
-$ git commit -a -m "Bumped version number to 1.2.1"
-[hotfix-1.2.1 41e61bb] Bumped version number to 1.2.1
+$ git commit -a -m "Versão atualizada para 1.2.1"
+[hotfix-1.2.1 41e61bb] Versão atualizada para 1.2.1
 1 files changed, 1 insertions(+), 1 deletions(-)
 ```
 
-Don’t forget to bump the version number after branching off!
+Não esqueça de atualizar o número de versão após criar a branch!
 
-Then, fix the bug and commit the fix in one or more separate commits.
+Então, corrija o bug e faça um ou mais commits, conforme necessário.
 
 ```
-$ git commit -m "Fixed severe production problem"
-[hotfix-1.2.1 abbe5d6] Fixed severe production problem
+$ git commit -m "Corrigido problema grave no produção"
+[hotfix-1.2.1 abbe5d6] Corrigido problema grave no produção
 5 files changed, 32 insertions(+), 17 deletions(-)
 ```
 
-### Finishing a hotfix branch
+### Finalizando uma branch de correção
 
 When finished, the bugfix needs to be merged back into `master`, but also needs to be merged back into `develop`, in order to safeguard that the bugfix is included in the next release as well. This is completely similar to how release branches are finished.
 
@@ -245,11 +215,15 @@ $ git branch -d hotfix-1.2.1
 Deleted branch hotfix-1.2.1 (was abbe5d6).
 ```
 
-## Summary
 
-While there is nothing really shocking new to this branching model, the “big picture” figure that this post began with has turned out to be tremendously useful in our projects. It forms an elegant mental model that is easy to comprehend and allows team members to develop a shared understanding of the branching and releasing processes.
 
-A high-quality PDF version of the figure is provided [here](https://nvie.com/files/Git-branching-model.pdf). Go ahead and hang it on the wall for quick reference at any time.
+## Descentralizado mas centralizado
 
-Update: And for anyone who requested it: here’s the [gitflow-model.src.key](http://github.com/downloads/nvie/gitflow/Git-branching-model-src.key.zip) of the main diagram image (Apple Keynote).
+A configuração de repositório que usamos e que funciona bem com este modelo de branches, é aquele com um repositório "verdade" central. Observe que este repositório é apenas *considerado* como sendo o central (como o Git é um [DVCS](https://en.wikipedia.org/wiki/Distributed_version_control), do ponto de vista técnico não existe um repositório central). Vamos chamar este repositório de `origin`, uma vez que este é um nome familiar a todos os usuários de Git.
+
+<p align="center"><img height="361" src="https://nvie.com/img/centr-decentr@2x.png"></p>
+
+Cada desenvolvedor faz *pull* e *push* de e para o `origin`. Mas além desse relacionamento centralizado de push-pull, cada desenvolvedor pode também obter (pull) alterações diretamente de outros colegas, formando sub-equipes. Isto pode ser útil, por exemplo, para trabalhar com dois ou mais desenvolvedores em uma grande *feature* nova, antes de enviar o trabalho em andamento para o `origin` prematuramente. Na figura acima, há sub-equipes da Alice e Bob, Alice e David, e Clair e David.
+
+Tecnicamente, isso significa apenas que Alice definiu um remoto do Git chamado `bob`, apontando para o repositório do Bob, e vice-versa.
 
