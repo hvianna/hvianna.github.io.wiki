@@ -3,7 +3,7 @@
 + [CSS native font stacks](CSS-native-font-stacks)
 
 ## Git
-+ [A successful Git branching model ("git flow")](gitflow)
++ [Um modelo bem-sucedido de branches para Git ("git flow")](gitflow)
 + [Cheat sheet do git flow (Português)](https://danielkummer.github.io/git-flow-cheatsheet/index.pt_BR.html)
 + [gitflow-avh Git extensions](https://github.com/petervanderdoes/gitflow-avh)
 
