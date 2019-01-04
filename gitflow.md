@@ -3,7 +3,7 @@
 
 Resumo traduzido por [Henrique Vianna](https://github.com/hvianna/) do [post original em inglês](https://nvie.com/posts/a-successful-git-branching-model/) de [Vincent Driessen](https://nvie.com/about/)
 
-<p align="center"><img height="762" src="https://nvie.com/img/git-model@2x.png"></p>
+<p align="center"><img height="762" src="img/git-model-pt.png"></p>
 
 O modelo apresentado aqui é, essencialmente, apenas um **conjunto de procedimentos que todo o membro da equipe deve seguir** para que se obtenha um processo gerenciado de desenvolvimento de software.
 
@@ -11,7 +11,7 @@ O modelo apresentado aqui é, essencialmente, apenas um **conjunto de procedimen
 
 A configuração de repositório sugerida para este modelo é baseada em um repositório "verdade" central. Vamos chamar este repositório de `origin`, pois é um nome familiar a todos os usuários de Git.
 
-<p align="center"><img height="361" src="https://nvie.com/img/centr-decentr@2x.png"></p>
+<p align="center"><img height="361" src="img/centr-decentr@2x.png"></p>
 
 Desenvolvedores também podem trocar alterações diretamente entre si, formando sub-equipes. Para isto, basta definir um remoto do Git que aponte para o repositório do colega. Isto pode ser útil, por exemplo, para trabalhar com dois ou mais desenvolvedores em uma grande *feature* nova, antes de enviar o trabalho em andamento para o `origin` prematuramente.
 
@@ -78,7 +78,7 @@ $ git push origin develop
 
 O flag `--no-ff` faz com que o merge sempre crie um novo objeto de commit, mesmo que ele possa ser realizado com um fast-forward. Isto evita que se perca informação sobre a existência de uma branch de funcionalidade e agrupa todos os commits que criaram aquela funcionalidade. Compare:
 
-<p align="center"><img height="423" src="https://nvie.com/img/merge-without-ff@2x.png"></p>
+<p align="center"><img height="423" src="img/merge-without-ff@2x.png"></p>
 
 No segundo caso, é impossível ver no histórico do Git quais commits contribuiram para implementar uma funcionalidade — você precisaria ler todas as mensagens de log manualmente. **Reverter uma funcionalidade inteira (isto é, um grupo de commits) é uma verdadeira dor-de-cabeça no segundo caso, mas é facilmente executável se o flag `--no-ff` for utilizado.**
 
