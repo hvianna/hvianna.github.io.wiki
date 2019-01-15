@@ -9,6 +9,7 @@
 
 ## HTML
 + [HTML Standard](https://html.spec.whatwg.org/multipage/)
++ [Static web hosting](Static-web-hosting)
 
 ## JavaScript
 + [Draft ECMA-262 ECMAScript 2019 Language Specification](https://tc39.github.io/ecma262/)
