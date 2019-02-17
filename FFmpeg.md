@@ -19,6 +19,7 @@ Documentação FFmpeg:
 + [Codificação H.265](https://trac.ffmpeg.org/wiki/Encode/H.265)
 + [Codificação H.264](https://trac.ffmpeg.org/wiki/Encode/H.264)
 + [Filtros](https://ffmpeg.org/ffmpeg-filters.html)
++ [Map](https://trac.ffmpeg.org/wiki/Map) (múltiplas streams)
 
 ## Seeking / splitting
 
