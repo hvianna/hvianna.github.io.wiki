@@ -8,10 +8,22 @@
 | `-preset` | `faster`, `fast`, `medium`, `slow`, `slower` ( > velocidade > tamanho de arquivo ) |
 | `-crf` | `0` = lossless; `51` = pior qualidade - default: `28` para x265; `23` para x264 |
 
-Transcode de blu-ray (entrelaçado) para x.264 (progressivo) e áudio PCM 24 bits:
+Transcode de vídeo entrelaçado para x.264 progressivo e áudio PCM 24 bits:
 ```
-ffmpeg -i "concat:e:00004.m2ts|e:00005.m2ts|e:00003.m2ts" -vf yadif -c:v libx264 -preset slow -crf 23 -c:a pcm_s24le w:scandal_budokan.mkv
+ffmpeg -i "concat:e:00004.m2ts|e:00005.m2ts|e:00003.m2ts" -vf yadif -c:v libx264 -preset slow -crf 23 -c:a pcm_s24le w:output.mkv
 ```
+
+Transcode vídeo entrelaçado para x.264 progressivo com múltiplas streams de áudio reordenadas:
+```
+ffmpeg -i "concat:e:VTS_01_1.VOB|e:VTS_01_2.VOB|e:VTS_01_3.VOB" -map 0:1 -map 0:3 -map 0:2 -vf yadif -c:v libx264 -preset slow -crf 23 -c:a:0 copy -c:a:1 pcm_s16le x:output.mkv
+```
+
+> Stream mapping:
+> + *Stream #0:0 (menu) discarded*
+> + Stream #0:1 -> #0:0 (mpeg2video (native) -> h264 (libx264))
+> + Stream #0:3 -> #0:1 (copy)
+> + Stream #0:2 -> #0:2 (pcm_dvd (native) -> pcm_s16le (native))
+
 
 ---
 
@@ -19,7 +31,7 @@ Documentação FFmpeg:
 + [Codificação H.265](https://trac.ffmpeg.org/wiki/Encode/H.265)
 + [Codificação H.264](https://trac.ffmpeg.org/wiki/Encode/H.264)
 + [Filtros](https://ffmpeg.org/ffmpeg-filters.html)
-+ [Map](https://trac.ffmpeg.org/wiki/Map) (múltiplas streams)
++ [Map](https://trac.ffmpeg.org/wiki/Map)
 
 ## Seeking / splitting
 
