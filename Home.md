@@ -2,6 +2,7 @@
 + [CSS Standard & Drafts](https://www.w3.org/Style/CSS/)
 + [CSS native font stacks](CSS-native-font-stacks)
 + [CSS variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_variables)
++ [CSS for a simple website](CSS-for-a-simple-website)
 
 ## Git
 + [Um modelo bem-sucedido de branches para Git ("git flow")](gitflow)
