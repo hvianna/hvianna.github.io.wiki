@@ -14,6 +14,7 @@
 + [Static web hosting](Static-web-hosting)
 
 ## JavaScript
++ [JavaScript Basics](JavaScript-Basics)
 + [Draft ECMA-262 ECMAScript 2019 Language Specification](https://tc39.github.io/ecma262/)
 + [JSHint - JavaScript Code Analysis Tool](https://jshint.com/)
 
