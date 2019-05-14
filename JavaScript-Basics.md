@@ -1,4 +1,3 @@
 + [Difference between `let` and `var`](https://stackoverflow.com/a/11444416/2370385)
 > `var` is scoped to the nearest function block and `let` is scoped to the nearest enclosing block, which can be smaller than a function block. Both are global if outside any block.
 
-+ [Introduction to NPM scripts](https://medium.freecodecamp.org/introduction-to-npm-scripts-1dbb2ae01633)
