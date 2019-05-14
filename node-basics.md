@@ -7,3 +7,5 @@
 + https://dev.to/jochemstoel/bundle-your-node-app-to-a-single-executable-for-windows-linux-and-osx-2c89
 + https://github.com/zeit/pkg
 + https://github.com/nexe/nexe
++ https://electronjs.org/
++ https://github.com/nwjs-community/nw-builder
