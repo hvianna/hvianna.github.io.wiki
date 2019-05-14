@@ -9,3 +9,5 @@
 + https://github.com/nexe/nexe
 + https://electronjs.org/
 + https://github.com/nwjs-community/nw-builder
++ https://github.com/NectarJS/nectarjs
+
