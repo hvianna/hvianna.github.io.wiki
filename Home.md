@@ -19,6 +19,7 @@
 + [JavaScript Basics](JavaScript-Basics)
 + [node Basics](node-basics)
 + [ES2015+ cheatsheet](https://devhints.io/es6)
++ [JavaScript module systems showdown](https://auth0.com/blog/javascript-module-systems-showdown/)
 
 ## Video tools
 + [FFmpeg](FFmpeg)
