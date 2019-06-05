@@ -19,7 +19,7 @@
 + [JSHint - JavaScript Code Analysis Tool](https://jshint.com/)
 + [JavaScript Basics](JavaScript-Basics)
 + [node Basics](node-basics)
-+ [ES2015+ cheatsheet](https://devhints.io/es6)
++ [ES2015+ cheatsheet](https://devhints.io/es6) / [ES2015 features](https://babeljs.io/docs/en/learn/)
 + [JavaScript module systems showdown](https://auth0.com/blog/javascript-module-systems-showdown/)
 
 ## Video tools
