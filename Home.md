@@ -14,10 +14,11 @@
 + [Static web hosting](Static-web-hosting)
 
 ## JavaScript
-+ [JavaScript Basics](JavaScript-Basics)
-+ [node Basics](node-basics)
 + [Draft ECMA-262 ECMAScript 2019 Language Specification](https://tc39.github.io/ecma262/)
 + [JSHint - JavaScript Code Analysis Tool](https://jshint.com/)
++ [JavaScript Basics](JavaScript-Basics)
++ [node Basics](node-basics)
++ [ES2015+ cheatsheet](https://devhints.io/es6)
 
 ## Video tools
 + [FFmpeg](FFmpeg)
