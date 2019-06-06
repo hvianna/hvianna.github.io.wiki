@@ -25,28 +25,6 @@ Os passos 1 e 2 só precisam ser realizados uma vez. Depois, basta executar no p
 
 `docker start teste-mysql teste-wp`
 
-
-### Outros comandos do Docker:
-
-Iniciar um container que utiliza o composer (verificar existência do arquivo `docker-composer.yml`):
-
-`docker-compose up -d`
-
-Parar um container com composer:
-
-`docker-compose down`
-
-Mostrar todos os containers instalados:
-
-`docker ps -a`
-
-Acesso ao filesystem de containers:
-
-`docker exec -t -i teste-wp sh`
-
-https://stackoverflow.com/a/20816397/2370385
-
-
 ### Instalação no Windows Home, utilizando VirtualBox:
 
 + https://docs.docker.com/toolbox/toolbox_install_windows/
