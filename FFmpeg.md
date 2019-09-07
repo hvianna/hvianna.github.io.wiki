@@ -85,18 +85,43 @@ ffmpeg -i 0001.m2ts -i 0002.m2ts -filter_complex "[0:v:0][0:a:0][1:v:0][1:a:0]co
 
 ## Mux / demux / subs
 
-Multiplexar streams elementares:
+**Listar streams de um arquivo:**
+
+```
+ffprobe input.m2ts
+```
+> Stream #0:0[0x1011]: Video: hevc (Main 10) (HDMV / 0x564D4448), yuv420p10le, 3840x2160 [SAR 1:1 DAR 16:9], 23.98 fps<br>
+> Stream #0:1[0x1015]: Video: hevc (Main 10) (HDMV / 0x564D4448), yuv420p10le, 1920x1080 [SAR 1:1 DAR 16:9], 23.98 fps<br>
+> Stream #0:2[0x1100]: Audio: truehd (AC-3 / 0x332D4341), 48000 Hz, 7.1, s32 (24 bit)<br>
+> Stream #0:3[0x1100]: Audio: ac3 (AC-3 / 0x332D4341), 48000 Hz, 5.1(side), fltp, 640 kb/s<br>
+> Stream #0:4[0x1101]: Audio: eac3 (AC-3 / 0x332D4341), 48000 Hz, 7.1, fltp, 1664 kb/s<br>
+> Stream #0:5[0x1102]: Audio: ac3 (AC-3 / 0x332D4341), 48000 Hz, 5.1(side), fltp, 640 kb/s
+
+**Extrair streams selecionadas sem recodificar:**
+
+```
+ffmpeg -i input.m2ts -map 0:0 -map 0:2 -c:v:0 copy -c:a:0 copy output.m2ts
+```
+> Stream #0:0: Video: hevc (Main 10) (HDMV / 0x564D4448), yuv420p10le, 3840x2160 [SAR 1:1 DAR 16:9], q=2-31, 23.98 fps<br>
+> Stream #0:1: Audio: truehd (AC-3 / 0x332D4341), 48000 Hz, 7.1, s32 (24 bit)
+>
+> Stream mapping:
+> + Stream #0:0 -> #0:0 (copy)
+> + Stream #0:2 -> #0:1 (copy)
+
+**Multiplexar streams elementares:**
+
 *atenção para a extensão das streams - não reconhece .m4v*
 ```
 ffmpeg -i input.h264 -i input.aac -vcodec copy -acodec copy output.mp4
 ```
 
-Adicionar legendas a um vídeo:
+**Adicionar legendas a um vídeo:**
 ```
 ffmpeg -i input.mp4 -i subs.srt -c copy -c:s mov_text output.mp4
 ```
 
-Demultiplexar apenas uma stream específica:
+**Demultiplexar apenas uma stream específica:**
 ```
 ffmpeg -i input.mp4 -an -sn -vcodec copy output.h264
 ffmpeg -i input.mp4 -vn -sn -acodec copy output.aac
