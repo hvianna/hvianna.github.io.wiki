@@ -18,9 +18,12 @@
 + [EcmaScript compatibility table](http://kangax.github.io/compat-table/es6/)
 + [JSHint - JavaScript Code Analysis Tool](https://jshint.com/)
 + [JavaScript Basics](JavaScript-Basics)
-+ [node Basics](node-basics)
 + [ES2015+ cheatsheet](https://devhints.io/es6) / [ES2015 features](https://babeljs.io/docs/en/learn/)
 + [JavaScript module systems showdown](https://auth0.com/blog/javascript-module-systems-showdown/)
+
+## node.js
++ [node Basics](node-basics)
++ [Ler arquivo texto linha a linha](Ler-arquivo-texto-linha-a-linha)
 
 ## Video tools
 + [FFmpeg](FFmpeg)
