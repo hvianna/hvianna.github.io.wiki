@@ -8,13 +8,22 @@
 
 + [How to keep a node server running](https://stackoverflow.com/questions/12701259/how-to-make-a-node-js-application-run-permanently)
 
-+ Get a list of globally installed packages
+### Get a list of globally installed packages
 
-  `npm list -g --depth 0`
+`npm list -g --depth 0`
 
-+ Remove unused packages from project (no longer in `package.json`)
+### Remove unused packages from project (no longer in `package.json`)
 
-  `npm prune`
+`npm prune`
+
+### Check outdated packages
+
+`npm outdated`
+
+### Force update of major version
+
+`npm install <package>@latest`
+
 
 ### Bundling node modules for usage in a browser
 
