@@ -21,6 +21,7 @@
 + [JavaScript Basics](JavaScript-Basics)
 + [ES2015+ cheatsheet](https://devhints.io/es6) / [ES2015 features](https://babeljs.io/docs/en/learn/)
 + [JavaScript module systems showdown](https://auth0.com/blog/javascript-module-systems-showdown/)
++ [Clean Code concepts adapted for JavaScript](https://github.com/ryanmcdermott/clean-code-javascript) (também em [pt-BR](https://github.com/felipe-augusto/clean-code-javascript))
 
 ## node.js
 + [node Basics](node-basics)
