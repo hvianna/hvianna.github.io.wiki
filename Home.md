@@ -3,7 +3,8 @@
 + [CSS native font stacks](CSS-native-font-stacks)
 + [CSS variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_variables)
 + [CSS for a simple website](CSS-for-a-simple-website)
-+ [CSS grid generator](https://cssgrid-generator.netlify.com/) (article on [How to Stack Elements in CSS](https://css-tricks.com/how-to-stack-elements-in-css/))
++ [CSS Grid Generator](https://cssgrid-generator.netlify.com/) (article on [How to Stack Elements in CSS](https://css-tricks.com/how-to-stack-elements-in-css/))
++ [Understanding CSS Grid](https://www.smashingmagazine.com/2020/01/understanding-css-grid-container/)
 
 ## Git
 + [Um modelo bem-sucedido de branches para Git ("git flow")](gitflow)
